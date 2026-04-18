@@ -1,0 +1,30 @@
+name = "gmail-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+# KV namespace used by workers-oauth-provider to store grants, client
+# registrations, and refresh tokens. Create with:
+#   wrangler kv namespace create OAUTH_KV
+# then paste the id below.
+[[kv_namespaces]]
+binding = "OAUTH_KV"
+id = "REPLACE_WITH_KV_ID"
+
+# Durable Object that backs each McpAgent session.
+[[durable_objects.bindings]]
+name = "MCP_OBJECT"
+class_name = "GmailMCP"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GmailMCP"]
+
+# Required secrets — set via `wrangler secret put <NAME>`:
+#   GOOGLE_CLIENT_ID
+#   GOOGLE_CLIENT_SECRET
+#   COOKIE_ENCRYPTION_KEY   # 32+ random bytes, base64
+#
+# Public-facing URL is derived from the request; no hard-coded redirect_uri
+# needed. In Google Cloud Console, register:
+#   https://<your-worker>.workers.dev/callback

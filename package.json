@@ -1,0 +1,13 @@
+{
+  "name": "gmail-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gmail plugin for Claude Code — remote MCP server on Cloudflare Workers with Google OAuth",
+  "workspaces": ["worker"],
+  "scripts": {
+    "dev": "npm --workspace worker run dev",
+    "deploy": "npm --workspace worker run deploy",
+    "typecheck": "npm --workspace worker run typecheck"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "gmail-mcp",
+  "version": "0.1.0",
+  "description": "Gmail plugin for Claude — read, search, compose, reply, forward, manage labels, handle attachments, and unsubscribe from mailing lists. Backed by a Cloudflare Worker with Google OAuth.",
+  "author": {
+    "name": "bengold"
+  },
+  "homepage": "https://github.com/bengold/gmail-mcp",
+  "license": "MIT",
+  "keywords": ["gmail", "email", "google", "mcp", "oauth"]
+}

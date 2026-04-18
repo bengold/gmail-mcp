@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gmail": {
+      "type": "http",
+      "url": "${GMAIL_MCP_URL:-https://gmail-mcp.example.workers.dev/mcp}"
+    }
+  }
+}
